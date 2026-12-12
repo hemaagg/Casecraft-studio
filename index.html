@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CaseCraft Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<style>
+:root{--navy:#14213d;--blue:#89ccd4;--cream:#f8f8e1;--pink:#ffc0d9;--rose:#ff90bb}
+*{box-sizing:border-box}body{margin:0;font:14px Archivo,Arial,sans-serif;color:var(--navy);background:#fff}
+header{background:var(--navy);color:#fff;padding:14px 20px;border-bottom:5px solid var(--rose)}header b{font-size:22px;font-weight:800;margin-right:14px}
+main{display:grid;grid-template-columns:300px 1fr;min-height:90vh}
+aside{background:var(--cream);padding:16px}section{padding:16px;min-width:0}
+label{display:block;margin:10px 0 3px;font-weight:600}
+input,textarea,select{width:100%;padding:8px;border:1px solid #b9c0cf;border-radius:4px;font:inherit;background:#fff;color:var(--navy)}
+button{background:var(--navy);color:#fff;border:0;border-radius:4px;padding:9px 13px;font:600 13px Archivo,Arial;cursor:pointer;margin:8px 4px 0 0}
+button.alt{background:var(--blue);color:var(--navy)}button:disabled{opacity:.5}
+#stage{width:100%;aspect-ratio:16/9;position:relative;border:1px solid #ccd;container-type:inline-size;overflow:hidden}
+#stage div{position:absolute;overflow:hidden;white-space:pre-wrap;display:flex;flex-direction:column;line-height:1.2}
+#thumbs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}#thumbs button{flex:0 0 120px;height:68px;margin:0;background:#fff;color:var(--navy);border:1px solid #ccd;border-top:8px solid var(--blue);font-size:11px;overflow:hidden}
+#thumbs button.on{border:2px solid var(--navy);border-top:8px solid var(--rose)}
+#msg{font-weight:600;min-height:20px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>CaseCraft Studio</b>Think strategically. Design exceptionally.</header>
+<main><aside>
+<label>Project</label><select id="projects"></select><button id="new">New project</button>
+<label>Case files (PDF, DOCX, TXT, images, PPTX, Excel)</label><input type="file" id="files" multiple accept=".pdf,.docx,.txt,.pptx,.xlsx,.xls,.csv,.png,.jpg,.jpeg,.webp">
+<label>Reference deck for style (PDF, images, PPTX)</label><input type="file" id="ref" multiple accept=".pdf,.pptx,.png,.jpg,.jpeg">
+<label>Task</label><select id="mode"><option value="">New deck</option><option value="Redesign the uploaded deck, design only. Keep all wording and data.">Redesign my deck: design only</option><option value="Redesign the uploaded deck and improve its content, keeping facts accurate.">Redesign my deck: design and content</option></select>
+<label><input type="checkbox" id="research" style="width:auto"> Research on the web and find brand colors</label>
+<label>Company logo (PNG or JPG)</label><input type="file" id="logo" accept="image/png,image/jpeg"><label>Company</label><input id="company"><label>Competition</label><input id="comp"><label>Team and college</label><input id="team">
+<label>Slide count (brief’s limit wins)</label><input id="count" type="number" min="1" max="20" placeholder="Auto">
+<label>Instructions</label><textarea id="extra" rows="3"></textarea>
+<label>App password</label><input id="pw" type="password">
+<button id="go">Generate deck</button><p id="msg" role="status"></p><div id="reqs"></div><div id="found"></div>
+<label>Theme colors</label><div id="colors" style="display:flex;gap:4px"></div>
+</aside><section>
+<div id="stage"></div><div id="thumbs"></div>
+<div id="editor" hidden>
+<button class="alt" data-a="left">Move left</button><button class="alt" data-a="right">Move right</button><button class="alt" data-a="add">Add slide</button><button class="alt" data-a="dup">Duplicate</button><button class="alt" data-a="del">Delete</button><button class="alt" data-a="undo">Undo</button>
+<label>Section</label><input data-f="section"><label>Headline</label><input data-f="headline"><label>Subtitle</label><input data-f="subtitle">
+<label>Layout</label><select data-f="layout"><option>cover</option><option>cards</option><option>columns</option><option>process</option><option>table</option><option>chart</option></select>
+<label>Boxes (one per line: Heading | text)</label><textarea id="items" rows="6"></textarea>
+<label>Table rows, or chart data as label | number</label><textarea id="data" rows="4"></textarea>
+<label>Source or assumption</label><input data-f="source">
+<label>Ask AI to change this slide</label><input id="ask" placeholder="Turn this into a comparison table"><button id="askgo">Preview change</button><button id="accept" hidden>Accept</button><button id="reject" class="alt" hidden>Discard</button>
+<p><button id="pdf">Download PDF</button><button id="png">Download PNGs</button><button id="reset" class="alt">Reset positions</button><button id="pptx">Download PowerPoint</button><button id="prompt" class="alt">Download master prompt</button></p>
+</div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="app.js"></script><script src="extra.js"></script></body></html>
